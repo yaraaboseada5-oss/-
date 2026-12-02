@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduManager Pro</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+body{ font-family:'Cairo',sans-serif; background:#f0f2f5; }
+.card{ border:none; border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,0.08); }
+.portfolio-card{
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white; border-radius: 20px; padding: 25px;
+}
+.portfolio-img{
+  width: 90px; height: 90px; border-radius: 50%;
+  background: white; color: #764ba2;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; font-weight: 800; border: 4px solid rgba(255,255,255,0.3);
+}
+.skill-badge{ background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 20px; font-size: 12px; margin:2px; display:inline-block; }
+.student-item{ background:#fff; border-radius:12px; padding:12px 16px; margin-bottom:10px; display:flex; justify-content:space-between; border-right:5px solid #667eea; }
+.stat-card{ background:linear-gradient(135deg,#667eea,#764ba2); color:white; }
+.stat-card:nth-child(2){ background:linear-gradient(135deg,#f093fb,#f5576c); }
+.stat-card:nth-child(3){ background:linear-gradient(135deg,#4facfe,#00f2fe); }
+</style>
+</head>
+<body>
+
+<nav class="navbar sticky-top shadow-sm px-3 bg-white">
+  <span class="fw-bold"><i class="bi bi-mortarboard-fill text-primary"></i> EduManager Pro</span>
+  <span class="badge bg-dark">Final Project JS</span>
+</nav>
+
+<div class="container py-4">
+
+  <!-- ===== قسم البرتفوليو الخاص بيارا ===== -->
+  <div class="portfolio-card mb-4 shadow">
+    <div class="row align-items-center">
+      <div class="col-auto">
+        <div class="portfolio-img">Y</div>
+      </div>
+      <div class="col">
+        <h4 class="fw-bold mb-1">Yara Mahmoud Abo Seada</h4>
+        <p class="mb-2 opacity-75"><i class="bi bi-code-slash"></i> Frontend Developer | JavaScript Student</p>
+        <div class="mb-2">
+          <span class="skill-badge">HTML5</span>
+          <span class="skill-badge">CSS3</span>
+          <span class="skill-badge">Bootstrap</span>
+          <span class="skill-badge">JavaScript ES6</span>
+          <span class="skill-badge">DOM</span>
+          <span class="skill-badge">OOP</span>
+        </div>
+        <small class="opacity-75"><i class="bi bi-envelope"></i> Portfolio Project - Result Management System - Dec 2025</small>
+      </div>
+      <div class="col-md-3 text-end">
+        <a href="#" class="btn btn-light btn-sm rounded-pill px-3"><i class="bi bi-github"></i> GitHub</a>
+        <a href="#" class="btn btn-outline-light btn-sm rounded-pill px-3 mt-1"><i class="bi bi-linkedin"></i> LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <!-- ===== نهاية قسم البرتفوليو ===== -->
+
+  <div class="row g-3 mb-4 text-center">
+    <div class="col-md-4"><div class="card stat-card p-3"><h6>إجمالي الطلاب</h6><h2 id="totalStat">0</h2></div></div>
+    <div class="col-md-4"><div class="card stat-card p-3"><h6>نسبة النجاح</h6><h2 id="passStat">0%</h2></div></div>
+    <div class="col-md-4"><div class="card stat-card p-3"><h6>المتوسط العام</h6><h2 id="avgStat">0%</h2></div></div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <div class="row g-3">
+      <div class="col-md-6"><input type="text" id="studentName" class="form-control" placeholder="اسم الطالب"></div>
+      <div class="col-md-2"><input type="number" id="grade1" class="form-control" placeholder="مادة 1"></div>
+      <div class="col-md-2"><input type="number" id="grade2" class="form-control" placeholder="مادة 2"></div>
+      <div class="col-md-2"><input type="number" id="grade3" class="form-control" placeholder="مادة 3"></div>
+      <div class="col-md-4"><input type="number" id="attendance" class="form-control" placeholder="الحضور %"></div>
+      <div class="col-md-8 d-flex gap-2">
+        <button id="addBtn" class="btn btn-primary flex-fill">إضافة طالب</button>
+        <button id="mercyBtn" class="btn btn-warning flex-fill">لجنة الرأفة</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="errorBox" class="alert alert-danger d-none"></div>
+
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between"><b>قائمة الطلاب</b><input id="search" class="form-control form-control-sm w-25" placeholder="بحث..."></div>
+    <div id="studentsDisplay" class="card-body">لا يوجد طلاب</div>
+  </div>
+
+  <div class="card mb-5">
+    <div class="card-header bg-dark text-white">تقرير لجنة الرأفة</div>
+    <div id="reportDisplay" class="card-body">لم يتم التفعيل</div>
+  </div>
+
+  <div class="text-center text-muted small pb-4">
+    Developed with ❤️ by <b>Yara Mahmoud Abo Seada</b> | Portfolio 2025
+  </div>
+</div>
+
+<script>
+class Student{
+  #name;#grades;#attendance;
+  constructor(n,g,a){this.name=n;this.grades=g;this.attendance=a;}
+  get name(){return this.#name} set name(v){if(!v.trim()) throw new Error("اسم الطالب مطلوب"); this.#name=v.trim();}
+  get grades(){return this.#grades} set grades(arr){
+    if(arr.some(x=>x==="")) throw new Error("اكمل جميع الدرجات");
+    arr.forEach(x=>{let n=Number(x); if(isNaN(n)||n<0||n>100) throw new Error(`الدرجة ${x} غير صالحة`);});
+    this.#grades=arr.map(Number);
+  }
+  get attendance(){return this.#attendance} set attendance(v){if(v==="") throw new Error("الحضور مطلوب"); let n=Number(v); if(n<0||n>100) throw new Error("الحضور 0-100"); this.#attendance=n;}
+  getAverage(){return this.#grades.reduce((a,b)=>a+b,0)/3;}
+  toJSON(){return {name:this.#name, grades:this.#grades, attendance:this.#attendance};}
+}
+let studentsList = JSON.parse(localStorage.getItem('yara_portfolio')||'[]').map(o=>new Student(o.name,o.grades,o.attendance));
+const $=id=>document.getElementById(id);
+function save(){ localStorage.setItem('yara_portfolio', JSON.stringify(studentsList.map(s=>s.toJSON()))); }
+function updateStats(){
+  let total=studentsList.length;
+  let avg= total? (studentsList.reduce((a,s)=>a+s.getAverage(),0)/total).toFixed(1):0;
+  let pass= total? Math.round(studentsList.filter(s=>s.getAverage()>=50).length/total*100):0;
+  $('totalStat').textContent=total; $('avgStat').textContent=avg+'%'; $('passStat').textContent=pass+'%';
+}
+function render(filter=''){
+  let list = studentsList.filter(s=>s.name.includes(filter));
+  if(!list.length){ $('studentsDisplay').innerHTML='<p class="text-center text-muted">لا يوجد</p>'; return; }
+  $('studentsDisplay').innerHTML=list.map((s,i)=>{
+    let avg=s.getAverage(); let color=avg>=50?'success':avg>=40?'warning':'danger';
+    return `<div class="student-item"><div><b>${s.name}</b> <span class="badge bg-${color}">${avg.toFixed(1)}%</span></div><button class="btn btn-sm btn-outline-danger" onclick="removeStudent(${i})"><i class="bi bi-trash"></i></button></div>`;
+  }).join(''); updateStats(); save();
+}
+window.removeStudent=i=>{ studentsList.splice(i,1); render($('search').value); }
+$('addBtn').onclick=()=>{
+  try{
+    let s=new Student($('studentName').value, [$('grade1').value,$('grade2').value,$('grade3').value], $('attendance').value);
+    studentsList.push(s); render(); $('errorBox').classList.add('d-none');
+    document.querySelectorAll('input').forEach(i=>{if(i.id!=='search') i.value='';});
+  }catch(e){ $('errorBox').textContent=e.message; $('errorBox').classList.remove('d-none'); }
+};
+$('mercyBtn').onclick=()=>{
+  let fail=studentsList.filter(s=>s.getAverage()>=40 && s.getAverage()<50);
+  let after=fail.map(s=>({name:s.name, old:s.getAverage(), nw:Math.min(s.getAverage()+5,100)}));
+  let total=after.length? (after.reduce((a,b)=>a+b.nw,0)/after.length).toFixed(2):0;
+  $('reportDisplay').innerHTML=`<p>إعداد: <b>Yara Mahmoud Abo Seada</b> | المتعثرين: ${fail.length}</p><ul>${after.map(s=>`<li>${s.name}: ${s.old.toFixed(1)}% → ${s.nw.toFixed(1)}%</li>`).join('')||'<li>لا يوجد</li>'}</ul><div class="alert alert-success">المتوسط بعد الرأفة = ${total}%</div>`;
+};
+$('search').oninput=e=>render(e.target.value);
+render();
+</script>
+</body>
+</html>
